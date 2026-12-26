@@ -33,3 +33,7 @@ Settings → Pages → Deploy from a branch → `main` / root.
 - Jamaah muslimah tersenyum — SMKN 1 Gantar (@smkn1gantar)
 
 Ilustrasi (`ilustrasi-*.svg`) tetap dipakai untuk Cara Kerja, Skema Syariah, Lokasi, dan FAQ, serta menjadi cadangan otomatis bila foto gagal dimuat.
+- Masjid Raya Al-Jabbar, Bandung (eksterior) — Ahmad Nasihin (@nasihinahmad214)
+- Masjid Raya Al-Jabbar, Bandung (arsitektur) — Alim (@apyfz)
+- Stasiun pengisian mobil listrik di area parkir — Unsplash
+- Uang rupiah (ilustrasi bagi hasil) — Unsplash
