@@ -1415,3 +1415,123 @@ body.dark-mode .site-header .brand-text h1 {
     url("https://images.unsplash.com/photo-1757034056931-b2b4af69a6c7?auto=format&fit=crop&w=1200&q=80"),
     url("ilustrasi-faq.svg");
 }
+
+/* ===== Gaya teks bernuansa kaligrafi =====
+   Aref Ruqaa  : nama perusahaan & judul utama (gaya khat Ruq'ah)
+   Amiri       : judul bagian & judul artikel (gaya khat Naskh)
+   Reem Kufi   : menu, label, tagline (gaya khat Kufi)
+   Plus Jakarta Sans : teks isi agar tetap mudah dibaca
+   Semua font berlisensi SIL Open Font License, disimpan di folder fonts/ */
+@font-face { font-family: "Aref Ruqaa"; src: url("fonts/aref-ruqaa-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Aref Ruqaa"; src: url("fonts/aref-ruqaa-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Amiri"; src: url("fonts/amiri-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Amiri"; src: url("fonts/amiri-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Reem Kufi"; src: url("fonts/reem-kufi-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Reem Kufi"; src: url("fonts/reem-kufi-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  --font-khat: "Aref Ruqaa", "Amiri", Georgia, serif;
+  --font-naskh: "Amiri", Georgia, serif;
+  --font-kufi: "Reem Kufi", "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+/* Nama perusahaan: tidak kapital, gaya Ruq'ah */
+.site-header .brand-text h1,
+body.dark-mode .site-header .brand-text h1 {
+  font-family: var(--font-khat);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.15;
+  font-size: clamp(2.4rem, 5.2vw, 4rem);
+}
+
+.site-header .brand-text p {
+  font-family: var(--font-kufi);
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+/* Judul utama & judul artikel: Naskh */
+.featured-card h1,
+.article-page h1,
+.post-detail h2,
+.mbg-snapshot-content h2,
+.article-page h2,
+.article-cta h3,
+.section-title,
+.widget-title,
+.static-menu h3,
+.comment-form h3,
+.contact-box h3,
+.popular-post h4 {
+  font-family: var(--font-naskh);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.featured-card h1,
+.article-page h1 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.25;
+}
+
+.section-title,
+.widget-title {
+  font-size: 1.55rem;
+}
+
+/* Menu, label kategori, tombol: Kufi */
+.nav-wrapper a,
+.category,
+.post-image span,
+.mbg-snapshot-image span,
+.article-hero-image span,
+.read-more,
+.older-posts a,
+.city-list li,
+.contact-button,
+.whatsapp-button,
+.email-button,
+.submit-button {
+  font-family: var(--font-kufi);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.nav-wrapper a {
+  font-size: 1rem;
+}
+
+/* Ornamen kecil di bawah judul bagian */
+.section-title::before,
+.widget-title::before {
+  content: "\2726";
+  color: var(--accent);
+  margin-right: 10px;
+  font-size: 0.8em;
+}
+
+/* Kutipan/teks penutup bergaya kaligrafi */
+.site-footer p:first-child {
+  font-family: var(--font-naskh);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 720px) {
+  .site-header .brand-text h1,
+  body.dark-mode .site-header .brand-text h1 {
+    font-size: clamp(1.45rem, 6.6vw, 2.1rem);
+    white-space: nowrap;
+  }
+
+  .site-header .brand-text p {
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+  }
+}
