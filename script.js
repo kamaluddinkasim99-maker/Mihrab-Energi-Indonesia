@@ -188,3 +188,23 @@ if (daftarForm) {
     note.style.color = "#0F5B4A";
   });
 }
+
+/* ===== Kalkulator bagi hasil masjid ===== */
+const kalkulatorMobil = document.getElementById("kalkulatorMobil");
+
+if (kalkulatorMobil) {
+  const formatJuta = (rp) => "Rp" + (rp / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " juta";
+
+  const hitung = () => {
+    const mobil = Number(kalkulatorMobil.value);
+    const kwhPerHari = mobil * 25 + 30;              // 25 kWh per pengisian cepat + 30 kWh charger AC
+    const pendapatanHari = kwhPerHari * 2475 + mobil * 40000;
+    const bagiHasilTahun = pendapatanHari * 365 * 0.10;
+    document.getElementById("kalkulatorMobilNilai").textContent = mobil;
+    document.getElementById("kalkulatorBulan").textContent = formatJuta(bagiHasilTahun / 12);
+    document.getElementById("kalkulatorTahun").textContent = formatJuta(bagiHasilTahun);
+  };
+
+  kalkulatorMobil.addEventListener("input", hitung);
+  hitung();
+}

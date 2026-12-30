@@ -37,3 +37,6 @@ Ilustrasi (`ilustrasi-*.svg`) tetap dipakai untuk Cara Kerja, Skema Syariah, Lok
 - Masjid Raya Al-Jabbar, Bandung (arsitektur) — Alim (@apyfz)
 - Stasiun pengisian mobil listrik di area parkir — Unsplash
 - Uang rupiah (ilustrasi bagi hasil) — Unsplash
+- Kalkulator dan koin — Numbers On Your Tip (@numbersonyourtip)
+- Jamaah di Masjid Istiqlal, Jakarta — Alim (@apyfz)
+- Al-Quran di atas rehal — Masjid MABA (@masjidmaba)
