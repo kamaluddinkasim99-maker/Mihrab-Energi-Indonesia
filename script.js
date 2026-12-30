@@ -208,3 +208,103 @@ if (kalkulatorMobil) {
   kalkulatorMobil.addEventListener("input", hitung);
   hitung();
 }
+
+/* ===== Indeks berita: topik berganti otomatis ===== */
+const indeksBerita = document.getElementById("indeksBerita");
+
+if (indeksBerita) {
+  const gnews = (q, lang) =>
+    "https://news.google.com/rss/search?q=" + encodeURIComponent(q) +
+    (lang === "en" ? "&hl=en-US&gl=US&ceid=US:en" : "&hl=id&gl=ID&ceid=ID:id");
+
+  // Berita cadangan dipakai bila berita langsung gagal dimuat. Perbarui sesekali.
+  const topikBerita = [
+    {
+      feed: gnews('"green sukuk" OR "islamic finance" renewable energy', "en"),
+      cadangan: [
+        ["reNIKOLA launches RM5bil sukuk programme for solar projects", "The Star", "18 Des 2026", "https://www.thestar.com.my/business/business-news/2026/12/18/renikola-launches-rm5bil-sukuk-programme"],
+        ["Malaysia's renewable energy expansion to drive bond and sukuk issuance", "SolarQuarter", "18 Des 2026", "https://solarquarter.com/tag/sukuk-financing/"],
+        ["IDB to raise $500m via debut green sukuk", "Pakistan Observer", "14 Des 2026", "https://pakobserver.net/idb-to-raise-500m-via-debut-green-sukuk/"],
+        ["Middle East sustainable bond issuance to hit $25bn in 2026", "Arab News", "2026", "https://www.arabnews.com/node/2633326/amp"]
+      ]
+    },
+    {
+      feed: gnews("SPKLU OR \"kendaraan listrik\" OR \"EV charging\" Indonesia", "id"),
+      cadangan: [
+        ["PLN faces pressure to expand charging network as EV adoption outpaces infrastructure", "Indonesia Business Post", "Des 2026", "https://indonesiabusinesspost.com/8097/energy-and-resources/pln-faces-pressure-to-expand-charging-network-as-indonesia-s-ev-adoption-outpaces-infrastructure"],
+        ["Kendaraan listrik melonjak, pembangunan SPKLU baru capai 61,1% dari target", "Kontan", "Des 2026", "https://industri.kontan.co.id/news/kendaraan-listrik-melonjak-pembangunan-spklu-baru-capai-611-dari-target"],
+        ["More EV charging stations in Indonesia as power consumption jumps 459% in 2025", "Databoks", "9 Des 2026", "https://databoks.katadata.co.id/en/utilities/statistics/6b18dfdb78885/more-ev-charging-stations-in-indonesia-as-power-consumption-jumps-459-in-2025"],
+        ["Indonesia speeds up charging station expansion to match EV growth", "ANTARA", "2026", "https://en.antaranews.com/news/426669/indonesia-speeds-up-charging-station-expansion-to-match-ev-growth"]
+      ]
+    },
+    {
+      feed: gnews("otomotif mobil listrik terbaru", "id"),
+      cadangan: [
+        ["Bukan Jaecoo J5-Aira EV! Mobil listrik ini sah jadi raja jalanan RI", "CNBC Indonesia", "26 Des 2026", "https://www.cnbcindonesia.com/news/20261226092353-4-797289/bukan-jaecoo-j5-aira-ev-mobil-listrik-ini-sah-jadi-raja-jalanan-ri/amp"],
+        ["6 mobil listrik di antara mobil konvensional terlaris", "detikOto", "10 Des 2026", "https://oto.detik.com/mobil/d-8791413/6-mobil-listrik-di-antara-mobil-konvensional-terlaris"],
+        ["Kaleidoskop otomotif 2026: merek dan mobil baru yang panaskan persaingan", "Liputan6", "Des 2026", "https://www.liputan6.com/otomotif/read/8359224/kaleidoskop-otomotif-2026-merek-dan-mobil-baru-yang-panaskan-persaingan"],
+        ["Daftar harga mobil listrik Desember 2026, mulai Rp152 jutaan", "Moladin", "2 Des 2026", "https://moladin.com/news/harga-mobil-listrik-desember-2026/"]
+      ]
+    }
+  ];
+
+  const daftar = indeksBerita.querySelector(".berita-list");
+  const foto = indeksBerita.querySelector(".berita-foto");
+  const status = indeksBerita.querySelector(".berita-status");
+  const tombol = indeksBerita.querySelectorAll(".berita-tab button");
+  const titik = indeksBerita.querySelectorAll(".berita-titik i");
+  const hasilLangsung = {};
+  let aktif = 0;
+  let jeda = false;
+
+  const aman = (teks) => String(teks).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const tampilkan = (i) => {
+    const data = hasilLangsung[i] || topikBerita[i].cadangan;
+    daftar.innerHTML = data.slice(0, 4).map(([judul, sumber, tanggal, url]) =>
+      `<li><a href="${aman(url)}" target="_blank" rel="noopener">${aman(judul)}</a><small>${aman(sumber)} · ${aman(tanggal)}</small></li>`
+    ).join("");
+    status.textContent = hasilLangsung[i] ? "Berita terbaru · Google News" : "Pilihan redaksi";
+  };
+
+  const gantiTopik = (i) => {
+    aktif = i;
+    daftar.classList.add("redup");
+    foto.classList.add("redup");
+    setTimeout(() => {
+      foto.className = "widget-photo berita-foto topik-" + i;
+      tombol.forEach((b, n) => b.classList.toggle("aktif", n === i));
+      titik.forEach((t, n) => t.classList.toggle("aktif", n === i));
+      tampilkan(i);
+      daftar.classList.remove("redup");
+    }, 400);
+  };
+
+  const muatLangsung = (i) => {
+    const url = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(topikBerita[i].feed);
+    fetch(url)
+      .then((r) => r.json())
+      .then((j) => {
+        if (j.status !== "ok" || !j.items || !j.items.length) return;
+        hasilLangsung[i] = j.items.slice(0, 4).map((it) => {
+          const potong = it.title.lastIndexOf(" - ");
+          const judul = potong > 0 ? it.title.slice(0, potong) : it.title;
+          const sumber = potong > 0 ? it.title.slice(potong + 3) : "Google News";
+          const tgl = new Date(it.pubDate.replace(" ", "T") + "Z");
+          const tanggal = isNaN(tgl) ? "" : tgl.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+          return [judul, sumber, tanggal, it.link];
+        });
+        if (i === aktif) tampilkan(i);
+      })
+      .catch(() => {});
+  };
+
+  tombol.forEach((b, n) => b.addEventListener("click", () => gantiTopik(n)));
+  indeksBerita.addEventListener("mouseenter", () => { jeda = true; });
+  indeksBerita.addEventListener("mouseleave", () => { jeda = false; });
+
+  foto.classList.add("topik-0");
+  tampilkan(0);
+  topikBerita.forEach((_, i) => muatLangsung(i));
+  setInterval(() => { if (!jeda) gantiTopik((aktif + 1) % topikBerita.length); }, 9000);
+}

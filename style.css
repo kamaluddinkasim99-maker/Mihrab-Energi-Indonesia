@@ -1606,3 +1606,37 @@ body.dark-mode .site-header .brand-text h1 {
 }
 .ayat-arti { font-family: var(--font-naskh); font-style: italic; font-size: 1.05rem; color: var(--text) !important; }
 .ayat-sumber { font-family: var(--font-kufi); font-weight: 600; color: var(--gold-dark) !important; font-size: 0.85rem; }
+
+/* ===== Indeks berita berganti otomatis ===== */
+.berita-foto { transition: opacity .6s ease; }
+.berita-foto.topik-0 { background-image: url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=75"); }
+.berita-foto.topik-1 { background-image: url("https://images.unsplash.com/photo-1692061157268-b128a8f37d6d?auto=format&fit=crop&w=700&q=75"); }
+.berita-foto.topik-2 { background-image: url("https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=700&q=75"); }
+.berita-foto.redup { opacity: .35; }
+
+.berita-tab { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.berita-tab button {
+  font-family: var(--font-kufi);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+.berita-tab button.aktif { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.berita-list { list-style: none; min-height: 250px; transition: opacity .4s ease; }
+.berita-list.redup { opacity: 0; }
+.berita-list li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.berita-list li:last-child { border-bottom: none; }
+.berita-list a { color: var(--dark); font-weight: 600; font-size: 0.92rem; line-height: 1.4; display: block; }
+.berita-list a:hover { color: var(--primary); }
+.berita-list small { font-size: 0.76rem; color: var(--muted); }
+
+.berita-kaki { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.berita-status { font-size: 0.74rem; color: var(--muted); }
+.berita-titik { display: flex; gap: 5px; }
+.berita-titik i { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.berita-titik i.aktif { background: var(--accent); }
