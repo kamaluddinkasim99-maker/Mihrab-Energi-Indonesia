@@ -1640,3 +1640,23 @@ body.dark-mode .site-header .brand-text h1 {
 .berita-titik { display: flex; gap: 5px; }
 .berita-titik i { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
 .berita-titik i.aktif { background: var(--accent); }
+
+/* ===== Pilihan bahasa ID | EN ===== */
+.lang-switch { display: flex; border: 1px solid rgba(255,255,255,.55); overflow: hidden; }
+.lang-switch a {
+  font-family: var(--font-kufi);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 9px 11px;
+  color: var(--white);
+  background: rgba(0,0,0,.18);
+  line-height: 1;
+}
+.lang-switch a.aktif { background: var(--accent); color: #1F2A28; }
+.lang-switch a:not(.aktif):hover { background: var(--primary); }
+@media (max-width: 720px) {
+  .lang-switch { position: absolute; top: 8px; right: 16px; z-index: 3; }
+  .lang-switch a { font-size: 0.66rem; padding: 5px 8px; }
+  .header-actions { padding-top: 18px; }
+}

@@ -42,3 +42,5 @@ Ilustrasi (`ilustrasi-*.svg`) tetap dipakai untuk Cara Kerja, Skema Syariah, Lok
 - Al-Quran di atas rehal — Masjid MABA (@masjidmaba)
 - Panel surya — Unsplash (photo-1509391366360-2e959784a276)
 - Mobil — Unsplash (photo-1494976388531-d1058494cdd8)
+
+Versi bahasa Inggris ada di folder `en/` (nama file sama). Tombol ID | EN ada di header setiap halaman.

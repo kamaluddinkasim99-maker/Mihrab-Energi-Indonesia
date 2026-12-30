@@ -1,3 +1,7 @@
+/* Bahasa halaman: "en" untuk folder /en/, selain itu "id" */
+const LANG = document.documentElement.lang === "en" ? "en" : "id";
+const t = (id, en) => (LANG === "en" ? en : id);
+
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 const backToTop = document.getElementById("backToTop");
@@ -62,7 +66,7 @@ if (commentForm && commentList) {
 
     if (!name || !email || !message) {
       if (commentNote) {
-        commentNote.textContent = "Mohon lengkapi nama, email, dan komentar.";
+        commentNote.textContent = t("Mohon lengkapi nama, email, dan komentar.", "Please fill in your name, email and comment.");
         commentNote.style.color = "#dc2626";
       }
       return;
@@ -71,7 +75,7 @@ if (commentForm && commentList) {
     addComment(commentList, name, email, message);
 
     if (commentNote) {
-      commentNote.textContent = "Komentar berhasil ditampilkan sementara di halaman ini.";
+      commentNote.textContent = t("Komentar berhasil ditampilkan sementara di halaman ini.", "Your comment is shown temporarily on this page.");
       commentNote.style.color = "#17845b";
     }
 
@@ -95,14 +99,14 @@ articleForms.forEach((form) => {
     const message = form.querySelector(".comment-message").value.trim();
 
     if (!name || !email || !message) {
-      note.textContent = "Mohon lengkapi nama, email, dan komentar.";
+      note.textContent = t("Mohon lengkapi nama, email, dan komentar.", "Please fill in your name, email and comment.");
       note.style.color = "#dc2626";
       return;
     }
 
     addComment(list, name, email, message);
 
-    note.textContent = "Komentar berhasil ditampilkan sementara di halaman ini.";
+    note.textContent = t("Komentar berhasil ditampilkan sementara di halaman ini.", "Your comment is shown temporarily on this page.");
     note.style.color = "#17845b";
 
     form.reset();
@@ -119,7 +123,7 @@ function addComment(list, name, email, message) {
   const commentItem = document.createElement("div");
   commentItem.className = "comment-item";
 
-  const date = new Date().toLocaleString("id-ID", {
+  const date = new Date().toLocaleString(t("id-ID", "en-GB"), {
     dateStyle: "medium",
     timeStyle: "short"
   });
@@ -166,25 +170,25 @@ if (daftarForm) {
     };
 
     if (!data.nama || !data.masjid || !data.kota || !data.telepon) {
-      note.textContent = "Mohon lengkapi nama, nama masjid, kota, dan nomor WhatsApp.";
+      note.textContent = t("Mohon lengkapi nama, nama masjid, kota, dan nomor WhatsApp.", "Please fill in your name, mosque name, city and WhatsApp number.");
       note.style.color = "#dc2626";
       return;
     }
 
     const pesan =
       "Assalamu'alaikum Amanah Energi Indonesia,\n\n" +
-      "Kami ingin mendaftarkan masjid untuk kemitraan SPKLU.\n\n" +
-      "Nama pengurus: " + data.nama + "\n" +
-      "Jabatan: " + (data.jabatan || "-") + "\n" +
-      "Nama masjid: " + data.masjid + "\n" +
-      "Kota/kabupaten: " + data.kota + "\n" +
+      t("Kami ingin mendaftarkan masjid untuk kemitraan SPKLU.", "We would like to register our mosque for the EV charging partnership.") + "\n\n" +
+      t("Nama pengurus: ", "Board member: ") + data.nama + "\n" +
+      t("Jabatan: ", "Position: ") + (data.jabatan || "-") + "\n" +
+      t("Nama masjid: ", "Mosque name: ") + data.masjid + "\n" +
+      t("Kota/kabupaten: ", "City/regency: ") + data.kota + "\n" +
       "WhatsApp: " + data.telepon + "\n" +
-      "Kapasitas parkir: " + data.parkir + "\n" +
-      "Catatan: " + (data.catatan || "-");
+      t("Kapasitas parkir: ", "Parking capacity: ") + data.parkir + "\n" +
+      t("Catatan: ", "Notes: ") + (data.catatan || "-");
 
     window.open("https://wa.me/" + MIHRAB_WHATSAPP + "?text=" + encodeURIComponent(pesan), "_blank", "noopener");
 
-    note.textContent = "Data siap dikirim. Silakan lanjutkan di WhatsApp.";
+    note.textContent = t("Data siap dikirim. Silakan lanjutkan di WhatsApp.", "Your details are ready. Please continue in WhatsApp.");
     note.style.color = "#0F5B4A";
   });
 }
@@ -193,7 +197,9 @@ if (daftarForm) {
 const kalkulatorMobil = document.getElementById("kalkulatorMobil");
 
 if (kalkulatorMobil) {
-  const formatJuta = (rp) => "Rp" + (rp / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " juta";
+  const formatJuta = (rp) => LANG === "en"
+    ? "IDR " + (rp / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " million"
+    : "Rp" + (rp / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " juta";
 
   const hitung = () => {
     const mobil = Number(kalkulatorMobil.value);
@@ -229,7 +235,7 @@ if (indeksBerita) {
       ]
     },
     {
-      feed: gnews("SPKLU OR \"kendaraan listrik\" OR \"EV charging\" Indonesia", "id"),
+      feed: LANG === "en" ? gnews('Indonesia "EV charging" OR "electric vehicle"', "en") : gnews("SPKLU OR \"kendaraan listrik\" OR \"EV charging\" Indonesia", "id"),
       cadangan: [
         ["PLN faces pressure to expand charging network as EV adoption outpaces infrastructure", "Indonesia Business Post", "Des 2026", "https://indonesiabusinesspost.com/8097/energy-and-resources/pln-faces-pressure-to-expand-charging-network-as-indonesia-s-ev-adoption-outpaces-infrastructure"],
         ["Kendaraan listrik melonjak, pembangunan SPKLU baru capai 61,1% dari target", "Kontan", "Des 2026", "https://industri.kontan.co.id/news/kendaraan-listrik-melonjak-pembangunan-spklu-baru-capai-611-dari-target"],
@@ -238,7 +244,7 @@ if (indeksBerita) {
       ]
     },
     {
-      feed: gnews("otomotif mobil listrik terbaru", "id"),
+      feed: LANG === "en" ? gnews("automotive electric car launch Indonesia OR Asia", "en") : gnews("otomotif mobil listrik terbaru", "id"),
       cadangan: [
         ["Bukan Jaecoo J5-Aira EV! Mobil listrik ini sah jadi raja jalanan RI", "CNBC Indonesia", "26 Des 2026", "https://www.cnbcindonesia.com/news/20261226092353-4-797289/bukan-jaecoo-j5-aira-ev-mobil-listrik-ini-sah-jadi-raja-jalanan-ri/amp"],
         ["6 mobil listrik di antara mobil konvensional terlaris", "detikOto", "10 Des 2026", "https://oto.detik.com/mobil/d-8791413/6-mobil-listrik-di-antara-mobil-konvensional-terlaris"],
@@ -264,7 +270,7 @@ if (indeksBerita) {
     daftar.innerHTML = data.slice(0, 4).map(([judul, sumber, tanggal, url]) =>
       `<li><a href="${aman(url)}" target="_blank" rel="noopener">${aman(judul)}</a><small>${aman(sumber)} · ${aman(tanggal)}</small></li>`
     ).join("");
-    status.textContent = hasilLangsung[i] ? "Berita terbaru · Google News" : "Pilihan redaksi";
+    status.textContent = hasilLangsung[i] ? t("Berita terbaru · Google News", "Latest news · Google News") : t("Pilihan redaksi", "Editor's picks");
   };
 
   const gantiTopik = (i) => {
@@ -291,7 +297,7 @@ if (indeksBerita) {
           const judul = potong > 0 ? it.title.slice(0, potong) : it.title;
           const sumber = potong > 0 ? it.title.slice(potong + 3) : "Google News";
           const tgl = new Date(it.pubDate.replace(" ", "T") + "Z");
-          const tanggal = isNaN(tgl) ? "" : tgl.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+          const tanggal = isNaN(tgl) ? "" : tgl.toLocaleDateString(t("id-ID", "en-GB"), { day: "numeric", month: "short", year: "numeric" });
           return [judul, sumber, tanggal, it.link];
         });
         if (i === aktif) tampilkan(i);
